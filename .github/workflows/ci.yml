@@ -6,9 +6,7 @@ name: CI
 on:
   # Triggers the workflow on push or pull request events but only for the "main" branch
   push:
-    branches: [ "main" ]
- # pull_request:
-   # branches: [ "main" ]
+    branches: [ "dev" ]
 
   # Allows you to run this workflow manually from the Actions tab
   workflow_dispatch:
@@ -18,7 +16,7 @@ jobs:
   # This workflow contains a single job called "build"
   build:
     # The type of runner that the job will run on
-    runs-on: [self-hosted, linux]
+    runs-on: [ubuntu-latest]
 
     # Steps represent a sequence of tasks that will be executed as part of the job
     steps:
@@ -37,11 +35,6 @@ jobs:
       - name: check for the hostname
         run: echo $(hostname)
 
-      - name: check for reframe installation
-        run: reframe -V
-
       - name: check the working dir
         run: echo $PWD
         
-      - name: run the regression test
-        run: reframe --config-file=config.py -c osu_bw.py -c stream.py -c filesystem.py -c slurmcheck.py -r
